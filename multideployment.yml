@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: studentapis
+  # labels:
+  #   app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: studentapis  # app name should be same as template->metadata-labels-app
+  template: #pod info
+    metadata:
+      labels:
+        app: studentapis
+    spec:
+      containers:
+      - name: studentapis
+        image: mytechnicalword/studentapis:01
+        # ports:
+        # - containerPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coreapis
+  # labels:
+  #   app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coreapis  # app name should be same as template->metadata-labels-app
+  template: #pod info
+    metadata:
+      labels:
+        app: coreapis
+    spec:
+      containers:
+      - name: coreapis
+        image: mytechnicalword/corewebapis:01
+        ports:
+        - containerPort: 8080
+ 
